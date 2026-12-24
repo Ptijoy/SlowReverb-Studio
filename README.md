@@ -1,51 +1,53 @@
 # SlowReverb Studio
 
-Application Windows 64 bits : import d'un `.mp4`, `.mp3` ou `.wav`, effets cumulables, écoute en temps réel, export en MP3 320 kbps ou WAV 24 bits. FFmpeg est inclus.
+**English** · [Français](README.fr.md)
 
-## Télécharger
+64-bit Windows app: import an `.mp4`, `.mp3` or `.wav`, stack effects, listen in real time, export to 320 kbps MP3 or 24-bit WAV. FFmpeg is included. The interface is in French.
 
-Les binaires sont dans la page [Releases](https://github.com/Ptijoy/SlowReverb-Studio/releases/latest) :
+## Download
 
-- `SlowReverbStudio-1.1.0-portable.exe` : se lance directement, sans installation.
-- `SlowReverbStudio-1.1.0-x64.msi` : installe l'application avec ses raccourcis.
+The binaries are on the [Releases](https://github.com/Ptijoy/SlowReverb-Studio/releases/latest) page:
 
-Ils ne sont pas signés : Windows SmartScreen peut afficher un avertissement.
+- `SlowReverbStudio-1.1.0-portable.exe`: runs directly, no installation.
+- `SlowReverbStudio-1.1.0-x64.msi`: installs the app with its shortcuts.
 
-## Import par lien
+They are not signed: Windows SmartScreen may show a warning.
 
-Collez un lien (YouTube, SoundCloud et les autres sites pris en charge par yt-dlp, ou un fichier audio/vidéo direct) puis cliquez sur « Convertir » : l'audio est chargé dans le mixeur, prêt à être modifié et exporté. N'utilisez que des contenus que vous avez le droit de télécharger ; les conditions d'utilisation de certains sites l'interdisent.
+## Import from a link
 
-Les sites changent souvent. Si les liens cessent de fonctionner, mettez à jour la version de `yt-dlp` dans `requirements.txt` puis recompilez.
+Paste a link (YouTube, SoundCloud and other sites supported by yt-dlp, or a direct audio/video file), then click **Convertir** (Convert): the audio is loaded into the mixer, ready to be edited and exported. Only use content you have the right to download; some sites forbid it in their terms of use.
 
-## Utilisation
+Sites change often. If links stop working, update the `yt-dlp` version in `requirements.txt` and rebuild.
 
-| Effet | Réglage |
+## Usage
+
+| Effect | Setting |
 |---|---|
-| Normal | réinitialise tout |
-| Slowed / Ultra Slowed | 0,85× / 0,70× (pitch lié à la vitesse) |
-| Sped Up / Ultra Sped Up | 1,20× / 1,35× |
-| Vitesse / pitch | réglage libre de 0,50× à 1,60× |
-| Réverb | intensité 0 à 100 % |
-| Bass Boost | 0 à +15 dB sous environ 110 Hz |
+| Normal | resets everything |
+| Slowed / Ultra Slowed | 0.85× / 0.70× (pitch follows speed) |
+| Sped Up / Ultra Sped Up | 1.20× / 1.35× |
+| Vitesse / pitch (speed / pitch) | free setting from 0.50× to 1.60× |
+| Réverb (reverb) | intensity 0 to 100% |
+| Bass Boost | 0 to +15 dB below about 110 Hz |
 
-Raccourcis : `Espace` lecture/pause, `Ctrl+O` importer, `Ctrl+E` exporter.
+Shortcuts: `Space` play/pause, `Ctrl+O` import, `Ctrl+E` export.
 
-## Compiler
+## Building
 
-Prérequis : Python 3.12 (lanceur `py`), SDK .NET 6 ou plus récent, connexion Internet au premier lancement.
+Requirements: Python 3.12 (`py` launcher), .NET SDK 6 or later, an Internet connection on the first run.
 
 ```powershell
 .\build.bat
 ```
 
-Le script installe les dépendances, lance les tests, génère l'icône, compile et teste les binaires, puis crée dans `dist\` :
+The script installs the dependencies, runs the tests, generates the icon, builds and tests the binaries, then creates in `dist\`:
 
 - `SlowReverbStudio-1.1.0-portable.exe`
 - `SlowReverbStudio-1.1.0-x64.msi`
 
-Si le dossier du projet a un chemin très long, indiquez un dossier de travail court : `.\build.bat -WorkDir C:\srs-build`.
+If the project folder has a very long path, give a short working folder: `.\build.bat -WorkDir C:\srs-build`.
 
-## Lancer depuis les sources
+## Running from source
 
 ```powershell
 py -3.12 -m venv .venv
@@ -53,22 +55,22 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python src\main.py
 ```
 
-## Structure
+## Layout
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `src/main.py` | point d'entrée |
-| `src/studio/dsp.py` | rééchantillonnage, réverb, basses, limiteur |
-| `src/studio/media.py` | décodage et encodage avec FFmpeg |
-| `src/studio/web.py` | import par lien avec yt-dlp |
-| `src/studio/player.py` | lecture en temps réel |
+| `src/main.py` | entry point |
+| `src/studio/dsp.py` | resampling, reverb, bass, limiter |
+| `src/studio/media.py` | decoding and encoding with FFmpeg |
+| `src/studio/web.py` | import from a link with yt-dlp |
+| `src/studio/player.py` | real-time playback |
 | `src/studio/window.py`, `widgets.py`, `style.py` | interface |
-| `assets/make_icon.py` | génération de l'icône |
-| `installer/Product.wxs`, `License.rtf` | installateur WiX 5 |
-| `tests/test_audio.py` | tests audio |
+| `assets/make_icon.py` | icon generation |
+| `installer/Product.wxs`, `License.rtf` | WiX 5 installer |
+| `tests/test_audio.py` | audio tests |
 
-La prévisualisation et l'export utilisent le même moteur : le fichier exporté correspond à ce que vous entendez.
+Preview and export use the same engine: the exported file matches what you hear.
 
 ## Licences
 
-Pedalboard et le build FFmpeg inclus sont sous GPL v3 : si vous redistribuez l'application, fournissez aussi son code source sous GPL v3. Les binaires ne sont pas signés, Windows SmartScreen peut donc afficher un avertissement.
+Pedalboard and the bundled FFmpeg build are under GPL v3: if you redistribute the app, also provide its source code under GPL v3. The binaries are not signed, so Windows SmartScreen may show a warning.
